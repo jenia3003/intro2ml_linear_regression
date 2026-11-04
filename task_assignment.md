@@ -1,8 +1,10 @@
 # Task Assignment — Airbnb Prices in European Cities
 
-> Status: Initial assignment for the **pre-Modeling phase only**.
+> **Status**: Initial assignment for the **pre-Modeling phase only**.
+> 
 > Assignments for Model Construction, Evaluation, Application, Report, and Submission **will be added later**.
-> Members: Five positions (TV1–TV5) are placeholders; individual members have not been assigned yet. Deadline: TBD.
+> 
+> **Members**: Five positions (TV1–TV5) are placeholders; individual members have not been assigned yet. Deadline: TBD.
 
 ## 1. Project scope and agreed workflow
 - **Dataset**: [Airbnb Prices in European Cities](https://www.kaggle.com/datasets/thedevastator/airbnb-prices-in-european-cities?select=barcelona_weekdays.csv), comprising 20 CSV files (10 cities × weekdays/weekends).
