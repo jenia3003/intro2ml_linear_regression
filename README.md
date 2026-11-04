@@ -1,6 +1,6 @@
 # Airbnb Prices in European Cities — Linear Regression
-## Machine Learning — Lab 01: Linear Regression Project
-## Status: Project setup / planning
+**Machine Learning — Lab 01**: Linear Regression Project
+**Status**: Project setup / planning
 
 ### 1. Project Overview
 This project studies a regression problem: predicting Airbnb accommodation prices across European cities using Linear Regression. We will explore, preprocess, and analyze the dataset, then develop and compare at least five Linear Regression models. The project will also provide a simple application for users to enter property characteristics and obtain price predictions.
@@ -102,7 +102,7 @@ The whole team participates in EDA and preprocessing, using the same merged data
 **Shared reviews**: merged dataset, EDA observations, preprocessing decisions, training/test methodology, final model selection, and submission checks.
 
 ### 6. Proposed Repository Structure
-
+```
 .
 ├── data/
 │   ├── raw/                     # Original 20 CSV files (unchanged)
@@ -125,6 +125,7 @@ The whole team participates in EDA and preprocessing, using the same merged data
 ├── demo/                        # Demo video
 ├── requirements.txt             # Dependencies (to be populated)
 └── README.md
+```
 
 This structure is planned; folders and scripts may not exist yet.
 
