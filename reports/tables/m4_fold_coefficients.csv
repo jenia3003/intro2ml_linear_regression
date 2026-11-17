@@ -1,0 +1,151 @@
+fold,held_out_city,term,coefficient
+1,amsterdam,intercept,-81.36052830179949
+1,amsterdam,categorical__room_type_Entire home/apt,90.56841838159924
+1,amsterdam,categorical__room_type_Shared room,-60.85318881465284
+1,amsterdam,categorical__day_type_weekends,8.095967508722618
+1,amsterdam,numeric__person_capacity,14.636290955907267
+1,amsterdam,numeric__bedrooms,78.5125101870177
+1,amsterdam,numeric__dist,21.296673102628617
+1,amsterdam,numeric__metro_dist,-45.92355559505159
+1,amsterdam,numeric__attr_index,0.24886007039778885
+1,amsterdam,numeric__rest_index,0.025475359527126828
+1,amsterdam,numeric__cleanliness_rating,-0.002632444477302034
+1,amsterdam,numeric__guest_satisfaction_overall,0.2764443294900196
+1,amsterdam,numeric__host_is_superhost,-33.83424962005817
+1,amsterdam,numeric__multi,-7.372959661970117
+1,amsterdam,numeric__biz,23.84117037741693
+2,athens,intercept,-42.91032646231099
+2,athens,categorical__room_type_Entire home/apt,103.42825312618895
+2,athens,categorical__room_type_Shared room,-71.54621115346912
+2,athens,categorical__day_type_weekends,9.371309513710466
+2,athens,numeric__person_capacity,13.45852400904334
+2,athens,numeric__bedrooms,105.44658360710181
+2,athens,numeric__dist,7.924487350433936
+2,athens,numeric__metro_dist,-26.69031619434119
+2,athens,numeric__attr_index,0.3648265794958294
+2,athens,numeric__rest_index,-0.07725381491871713
+2,athens,numeric__cleanliness_rating,-0.0772000457602772
+2,athens,numeric__guest_satisfaction_overall,0.6435226444572386
+2,athens,numeric__host_is_superhost,-32.602550044181996
+2,athens,numeric__multi,-20.61905156059547
+2,athens,numeric__biz,3.8114150735449477
+3,barcelona,intercept,-42.06834024428031
+3,barcelona,categorical__room_type_Entire home/apt,84.24720384161493
+3,barcelona,categorical__room_type_Shared room,-59.93693327152817
+3,barcelona,categorical__day_type_weekends,6.17441048987432
+3,barcelona,numeric__person_capacity,10.435339396709827
+3,barcelona,numeric__bedrooms,92.46681280311927
+3,barcelona,numeric__dist,13.695353936903361
+3,barcelona,numeric__metro_dist,-28.884631481932182
+3,barcelona,numeric__attr_index,0.3937071600368126
+3,barcelona,numeric__rest_index,-0.046263927530251284
+3,barcelona,numeric__cleanliness_rating,-0.2924024714359647
+3,barcelona,numeric__guest_satisfaction_overall,0.6337635670575337
+3,barcelona,numeric__host_is_superhost,-38.05096737055607
+3,barcelona,numeric__multi,-20.691552402712055
+3,barcelona,numeric__biz,-2.894903922683082
+4,berlin,intercept,-57.481358741675194
+4,berlin,categorical__room_type_Entire home/apt,92.66071546569013
+4,berlin,categorical__room_type_Shared room,-63.41090029438034
+4,berlin,categorical__day_type_weekends,7.520561817058473
+4,berlin,numeric__person_capacity,8.441695920815832
+4,berlin,numeric__bedrooms,99.00793851850949
+4,berlin,numeric__dist,15.654218801187557
+4,berlin,numeric__metro_dist,-30.88122389553262
+4,berlin,numeric__attr_index,0.34518585281050035
+4,berlin,numeric__rest_index,-0.02617715358170416
+4,berlin,numeric__cleanliness_rating,-0.24408183185392515
+4,berlin,numeric__guest_satisfaction_overall,0.6017803277124727
+4,berlin,numeric__host_is_superhost,-37.52042478344622
+4,berlin,numeric__multi,-20.861435825365565
+4,berlin,numeric__biz,4.337108195035207
+5,budapest,intercept,-46.64193425864892
+5,budapest,categorical__room_type_Entire home/apt,98.03082320371152
+5,budapest,categorical__room_type_Shared room,-63.67079473276722
+5,budapest,categorical__day_type_weekends,6.10647557887291
+5,budapest,numeric__person_capacity,10.638037764074651
+5,budapest,numeric__bedrooms,99.93702494095359
+5,budapest,numeric__dist,11.364455108760254
+5,budapest,numeric__metro_dist,-28.038023857221333
+5,budapest,numeric__attr_index,0.35069656563172014
+5,budapest,numeric__rest_index,-0.042977509066062444
+5,budapest,numeric__cleanliness_rating,-0.4265862841221939
+5,budapest,numeric__guest_satisfaction_overall,0.8591296087828386
+5,budapest,numeric__host_is_superhost,-35.54113228719968
+5,budapest,numeric__multi,-18.316467283304718
+5,budapest,numeric__biz,5.535280333802706
+6,lisbon,intercept,-47.830663590717336
+6,lisbon,categorical__room_type_Entire home/apt,93.41519702904903
+6,lisbon,categorical__room_type_Shared room,-54.68518604313463
+6,lisbon,categorical__day_type_weekends,8.03721671153403
+6,lisbon,numeric__person_capacity,6.6265427030197515
+6,lisbon,numeric__bedrooms,112.04674318494018
+6,lisbon,numeric__dist,13.834587810960882
+6,lisbon,numeric__metro_dist,-31.742653895944702
+6,lisbon,numeric__attr_index,0.36445572076028254
+6,lisbon,numeric__rest_index,-0.03935159519161042
+6,lisbon,numeric__cleanliness_rating,-0.20021147076190454
+6,lisbon,numeric__guest_satisfaction_overall,0.47225703680482733
+6,lisbon,numeric__host_is_superhost,-41.214546115264035
+6,lisbon,numeric__multi,-19.10948101349262
+6,lisbon,numeric__biz,8.773159584987557
+7,london,intercept,-7.399883663355467
+7,london,categorical__room_type_Entire home/apt,66.67843197358864
+7,london,categorical__room_type_Shared room,-58.29480119230554
+7,london,categorical__day_type_weekends,6.049424135654264
+7,london,numeric__person_capacity,7.004242608196304
+7,london,numeric__bedrooms,77.20037772075212
+7,london,numeric__dist,5.097814262784892
+7,london,numeric__metro_dist,-15.941378060818733
+7,london,numeric__attr_index,0.3016181912166291
+7,london,numeric__rest_index,-0.04753391394133374
+7,london,numeric__cleanliness_rating,-0.13273588275308537
+7,london,numeric__guest_satisfaction_overall,0.8220489570959377
+7,london,numeric__host_is_superhost,-32.51987503985244
+7,london,numeric__multi,-26.51084224517974
+7,london,numeric__biz,-8.575802863395785
+8,paris,intercept,-4.382122804314633
+8,paris,categorical__room_type_Entire home/apt,87.05974774952874
+8,paris,categorical__room_type_Shared room,-42.99693631294545
+8,paris,categorical__day_type_weekends,9.973143965094923
+8,paris,numeric__person_capacity,3.9444631246230855
+8,paris,numeric__bedrooms,98.29340004704072
+8,paris,numeric__dist,11.155288772476892
+8,paris,numeric__metro_dist,-18.52506931438036
+8,paris,numeric__attr_index,0.32238338142939993
+8,paris,numeric__rest_index,-0.04134494859457682
+8,paris,numeric__cleanliness_rating,-0.39106056975549697
+8,paris,numeric__guest_satisfaction_overall,0.44079936563536704
+8,paris,numeric__host_is_superhost,-30.449785526742485
+8,paris,numeric__multi,-20.53277296432318
+8,paris,numeric__biz,6.40192714049597
+9,rome,intercept,-246.1279155603167
+9,rome,categorical__room_type_Entire home/apt,110.35435806863256
+9,rome,categorical__room_type_Shared room,-55.97996746887922
+9,rome,categorical__day_type_weekends,7.311767212268044
+9,rome,numeric__person_capacity,17.543586750638358
+9,rome,numeric__bedrooms,106.02851484806109
+9,rome,numeric__dist,22.44348871679274
+9,rome,numeric__metro_dist,-19.23355140103806
+9,rome,numeric__attr_index,0.4484935294187474
+9,rome,numeric__rest_index,0.08203833072839323
+9,rome,numeric__cleanliness_rating,0.25791567261259446
+9,rome,numeric__guest_satisfaction_overall,0.642550171100576
+9,rome,numeric__host_is_superhost,-19.04812954343343
+9,rome,numeric__multi,-14.233678081583934
+9,rome,numeric__biz,-0.2411174356254124
+10,vienna,intercept,-62.504232627726026
+10,vienna,categorical__room_type_Entire home/apt,95.92778423661923
+10,vienna,categorical__room_type_Shared room,-57.486520278736755
+10,vienna,categorical__day_type_weekends,8.36950878614591
+10,vienna,numeric__person_capacity,8.80392398621303
+10,vienna,numeric__bedrooms,101.56547390094666
+10,vienna,numeric__dist,15.355078971831071
+10,vienna,numeric__metro_dist,-30.63067955459939
+10,vienna,numeric__attr_index,0.3505185233885347
+10,vienna,numeric__rest_index,-0.0321883290412277
+10,vienna,numeric__cleanliness_rating,-0.1705450865360861
+10,vienna,numeric__guest_satisfaction_overall,0.5539958429342208
+10,vienna,numeric__host_is_superhost,-37.929891084763504
+10,vienna,numeric__multi,-18.708409439730534
+10,vienna,numeric__biz,4.818649272799671
