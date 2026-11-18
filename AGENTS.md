@@ -3,7 +3,7 @@
 ## Sources and scope
 
 - Read `README.md`, `context/Lab 2.pdf`, `data/README.md` and the relevant notebook before changing analysis or model behavior.
-- `notebooks/analysis.ipynb`, section 2.6, specifies M1–M5 and Leave-One-City-Out evaluation. `notebooks/M4.ipynb` implements M4 and compares it with the saved baseline outputs.
+- `notebooks/analysis.ipynb`, section 2.6, specifies M1–M5 and Leave-One-City-Out evaluation. `notebooks/4_modeling.ipynb` implements M4 and compares it with the saved baseline outputs.
 - Follow the course brief and README; remove task-created temporary files after use. `context/` contains local reference material and is ignored by Git.
 
 ## Environment and layout

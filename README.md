@@ -5,7 +5,7 @@ A Linear Regression project using the Airbnb Prices in European Cities dataset. 
 ## Project contents
 
 - `notebooks/analysis.ipynb` collects and combines the source files, validates and processes the dataset, and documents the exploratory data analysis and modeling decisions.
-- `notebooks/modeling_m1.ipynb` fits the M1 Basic Characteristics Linear Regression model and compares it with the training-median outputs exported by `notebooks/baselines.ipynb` using Leave-One-City-Out evaluation.
+- `notebooks/1_modeling.ipynb` fits the M1 Basic Characteristics Linear Regression model and compares it with the training-median outputs exported by `notebooks/baselines.ipynb` using Leave-One-City-Out evaluation.
 - `data/raw/` contains the 20 original city and day-type CSV files used by the notebook.
 - `data/processed/airbnb_prices_european_cities_processed.csv` is the exported working dataset after the documented EDA preprocessing decisions.
 - `reports/` holds figures, tables, and the final report as they are produced.
