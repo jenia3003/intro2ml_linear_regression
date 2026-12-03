@@ -1,0 +1,3 @@
+test,k,n,p_value,reject_h0
+Dấu ghép cặp so với M5,1,5,0.96875,False
+Thành phố đạt ít nhất 70%,0,10,1.0,False
