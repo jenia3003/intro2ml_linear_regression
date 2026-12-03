@@ -33,6 +33,17 @@ The source data comprises 20 CSV files covering 10 European cities and weekday/w
 
 The evaluation notebook compares the five models with both baselines, interprets coefficients and ablations, checks model assumptions, and reports city-level and residual diagnostics. Its scope and conclusions are documented in Vietnamese for project review.
 
+The branch also includes the grouped data splits in `data/processed/`. The 80/20 pair is `processed80.csv` and `processed20.csv`. The 90/10 pair is `processed90.csv` and `processed10.csv`.
+
+## Previous LOCO experiments
+
+- [Shared modeling and demo](notebooks/unified_modeling_loco_experiments.ipynb) fits M1–M5 and visualizes the held-out demo predictions.
+- [Evaluation](notebooks/evaluate_loco_experiments.ipynb) records the M5 adjustments, hypothesis tests, and Gyger experiments.
+- [Linear Regression simulations](notebooks/linear_25_simulation.ipynb) records M9–M13 and the M6 and M11 extensions. [Model comparison](notebooks/model_comparison.ipynb) records the seven candidates and two baselines.
+- The saved reports include the model ranking, nested LOCO results, Gyger experiments, metro experiments, and demo figure.
+
+The saved experiments use the earlier `train.csv` and `demo_test.csv` split. About 1% per raw source was sampled with seed 42 and matched to the processed data by ID. It yielded 51,189 training rows and 518 demo rows. Rerunning these notebooks with the same protocol requires those two files in `data/processed/`.
+
 ## Branch workflow
 
 - `main` is the reviewed project baseline. Feature work is developed on separate branches and is not added to `main` until reviewed.
