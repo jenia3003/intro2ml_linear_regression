@@ -72,7 +72,7 @@
 The following sections are intentionally not assigned in this version:
 - Five Linear Regression model designs, owners and detailed tasks.
 - Model evaluation and comparison.
-- Application development and demo video.
+- Application development and demo video. The [preliminary application plan](application_plan.md) defines the GitHub Pages demo scope, model inputs and outputs, and acceptance criteria.
 - Final report, references, packaging and submission.
 - Member names mapped to TV1–TV5, deadlines and milestones.
 
