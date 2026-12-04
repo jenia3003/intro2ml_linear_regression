@@ -1,4 +1,0 @@
-feature_group,candidate,baseline,delta_25_pp,delta_pooled_mae_eur,cities_with_more_hits
-Chỗ ở,D,C,0.11916622711910918,-0.44407726024390115,8
-Vị trí,D,B,-1.2971536853620904,1.462987305098693,6
-Regularization,A,M5,-0.0019535447068719236,-0.0031244875993508003,1

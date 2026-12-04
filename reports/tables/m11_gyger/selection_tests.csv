@@ -1,3 +1,0 @@
-comparison,candidate,benchmark,delta_25_pp,delta_mae_eur,wins,ties,losses,paired_sign_pvalue,cities_meeting_70,city_target_pvalue
-Chọn cấu hình,OLS chọn cấu hình,M11 gốc,0.0019535447068719236,-0.1122149199094622,4,3,3,0.5,0,1.0
-Chọn cấu hình,Ridge chọn cấu hình,M11 gốc,0.01953544706871213,-0.520333713485229,6,1,3,0.25390625,0,1.0
