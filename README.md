@@ -1,36 +1,40 @@
-﻿# Airbnb Price Prediction
+# Airbnb Price Prediction
 
-A Linear Regression project using the Airbnb Prices in European Cities dataset. The objective is to predict `realSum`, the advertised total for two people and two nights, for a city that was not represented during model training.
+The project predicts `realSum`, the advertised total in EUR for two guests and two nights, for listings in ten European cities represented in training.
 
-## Project contents
+## Selected model
 
-- `notebooks/analysis.ipynb` collects and combines the source files, validates and processes the dataset, and documents the exploratory data analysis and modeling decisions.
-- `data/raw/` contains the 20 original city and day-type CSV files used by the notebook.
-- `data/processed/airbnb_prices_european_cities_processed.csv` is the exported working dataset after the documented EDA preprocessing decisions.
-- `reports/` holds figures, tables, and the final report as they are produced.
-- `task_assignment.md` records the team's task plan.
+**M7 Huber with the 90/10 random within-group split** is the selected model. M7 has the lowest validation macro MAE on each of the three ratios studied (80/20, 85/15, and 90/10). The 90/10 configuration has the lowest validation result, and the three ratios have practically similar scores on the common test set.
 
-## Environment setup
+On the 4,846-row in-range test set, M7 achieves **EUR 56.23 macro MAE**, **EUR 84.68 pooled RMSE**, and **0.669 pooled R²**. The macro proportions within ±10%, ±25%, ±30%, and ±50% are **29.03%**, **65.54%**, **74.11%**, and **92.94%**. The [evaluation notebook](notebooks/evaluate.ipynb) covers selection, test metrics, residuals, and the separate outlier diagnostic.
 
-Install [uv](https://docs.astral.sh/uv/) and run:
+## Reproduce the evaluation
+
+1. [Data preparation and EDA](notebooks/analysis.ipynb) documents the 51,707-row processed dataset.
+2. [Baselines](notebooks/baselines.ipynb) compares M1, M2, and the constant predictors.
+3. [Modeling and interpretation](notebooks/modeling.ipynb) compares M3 through M7 and M5 variants, then explains the selected M7 and its coefficients.
+4. [Test evaluation](notebooks/evaluate.ipynb) scores the locked choices, including the selected M7.
+
+Use Python 3.13 and the [tested dependency list](requirements-random-split.txt):
 
 ```bash
-uv sync
-uv run jupyter lab
+uv venv --python 3.13
+uv pip install -r requirements-random-split.txt
+uv run --no-sync jupyter lab
 ```
 
-Open `notebooks/analysis.ipynb` and run its cells from top to bottom. The notebook locates the repository root when launched from either the root directory or `notebooks/`.
+Run notebooks from the repository or its `notebooks/` directory. The shared splitting, fitting, and interpretation code is in [`src/`](src/).
 
-## Dataset
+## Selected model datasets
 
-The source data comprises 20 CSV files covering 10 European cities and weekday/weekend observations. See [`data/README.md`](data/README.md) for source details and processing notes. Dataset terms are separate from the repository's software license.
+Each of the 20 city/day-type groups has its own price IQR bounds. Apply those bounds before splitting, reserve 490 demo rows from the retained prices, and randomly split the remaining rows within each group. The [dataset notes](data/README.md#reproducible-datasets) document the exact saved data.
 
-## Current analysis decisions
+| File | Rows | Role |
+|---|---:|---|
+| [random_m7_train_90.csv](data/processed/random_m7_train_90.csv) | 43,634 | Final training data |
+| [random_m7_test_10.csv](data/processed/random_m7_test_10.csv) | 4,846 | Main test set within the retained price ranges |
+| [random_m7_outliers.csv](data/processed/random_m7_outliers.csv) | 2,737 | Separate diagnostic on prices outside the retained ranges |
 
-The notebook retains all observations, drops the two redundant room flags, converts validated capacity and host-offer fields, and rescales cleanliness ratings from 0-10 to 0-100. It exports the resulting 51,707-row, 20-column dataset to `data/processed/`. It also documents five planned Linear Regression configurations, two constant baselines, and Leave-One-City-Out evaluation. Model fitting and performance results are not included yet.
+## Historical experiment
 
-## Repository branches
-
-- `main`: reviewed project state.
-- `feat/airbnb-eda-notebook`: data collection, processing, and EDA notebook work.
-- Additional modeling, evaluation, app, error-analysis, and report work is developed in separate branches; see the current remote branch list.
+The [coordinate-grouped 80/20 notebook](https://github.com/jenia3003/intro2ml_linear_regression/blob/31f107ffb0cc051443fd5df3ae6796229099bc74/notebooks/lab1_models_80_20.ipynb), its [results table](reports/tables/lab1_models_80_20.csv), and its [archived datasets](https://github.com/jenia3003/intro2ml_linear_regression/tree/31f107ffb0cc051443fd5df3ae6796229099bc74/data/processed) document an earlier experiment. The model named M7 in that notebook uses a different specification and split protocol from the selected Huber M7.
