@@ -1,4 +1,4 @@
-﻿# Airbnb Price Prediction
+# Airbnb Price Prediction
 
 A Linear Regression project using the Airbnb Prices in European Cities dataset. The objective is to predict `realSum`, the advertised total for two people and two nights, for listings in the ten European cities represented in the dataset.
 
@@ -33,6 +33,12 @@ The source data comprises 20 CSV files covering 10 European cities and weekday/w
 [The Lab 1 modeling notebook](notebooks/lab1_models_80_20.ipynb) uses the final 80/20 split. Within each city, rows with the same coordinates stay together, and the split targets 20% test rows for both weekdays and weekends. The 490 demo rows and other observations at their coordinates are reserved separately. The split assigns 40,432 rows to train and 10,112 rows to test.
 
 The notebook runs M1 and M2 as baselines and evaluates M3 through M7. It fits price bounds separately for each city and day type using the 1.5 × IQR rule on the relevant training partition. After validation, the final models learn from 38,228 training rows within those bounds. The test tables report results for all 10,112 test rows and separately for the 9,585 rows within the training IQR bounds. Both tables include counts and macro and pooled percentages for the ±25% and ±30% error thresholds.
+
+### Saved datasets and supplementary experiments
+
+The [dataset notes](data/README.md#reproducible-datasets) list the exact train, test, in-range test, and flagged-price files for the grouped 80/20 evaluation. That is the protocol described above.
+
+The separately checked random-row experiment is documented in [Baselines](notebooks/baselines_random_split.ipynb), [Modeling](notebooks/modeling_random_split.ipynb), [Evaluation](notebooks/evaluate_random_split.ipynb), and [M7 interpretation](notebooks/interpret_m7.ipynb). It includes its own 90/10 data files, a separately scored outlier cohort, and a tested [dependency list](requirements-random-split.txt). The two protocols have different split rules and M7 specifications.
 
 ## Branch workflow
 
