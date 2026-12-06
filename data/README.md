@@ -18,22 +18,20 @@ Dataset source and documentation: [Airbnb Prices in European Cities](https://zen
 
 The exported dataset has 51,707 rows and 20 columns. Run the notebook from top to bottom to recreate the merged and processed outputs.
 
-The EDA notebook reads `processed/processed80.csv` for the grouped analyses in sections 2.5.5 and 2.5.6. The [Lab 1 modeling notebook](../notebooks/lab1_models_80_20.ipynb) builds its coordinate-grouped 80/20 split from the full processed output.
+The EDA notebook reads `processed/processed80.csv` for the grouped analyses in sections 2.5.5 and 2.5.6.
 
 ## Reproducible datasets
 
-All row counts exclude the CSV header. These files keep the original row IDs and field values.
+### Selected M7 Huber (90/10 random within-group split)
 
-| Evaluation protocol | File | Rows | Role |
-|---|---|---:|---|
-| Grouped 80/20 | `lab1_train_80.csv` | 38,228 | Rows actually used for the final fit, after train IQR filtering |
-| Grouped 80/20 | `lab1_test_20.csv` | 10,112 | Entire test partition, including flagged prices |
-| Grouped 80/20 | `lab1_test_20_inliers.csv` | 9,585 | Test rows within bounds derived from train |
-| Grouped 80/20 | `lab1_outliers.csv` | 2,731 | 2,204 train rows and 527 test rows outside train bounds. The `original_split` column records their origin. |
-| Random row 90/10 | `random_m7_train_90.csv` | 43,634 | Supplementary Huber M7 fit after group IQR filtering |
-| Random row 90/10 | `random_m7_test_10.csv` | 4,846 | Supplementary test inside the retained price range |
-| Random row 90/10 | `random_m7_outliers.csv` | 2,737 | Flagged prices, reserved here for a separate diagnostic |
+| File | Rows | Role |
+|---|---:|---|
+| [random_m7_train_90.csv](processed/random_m7_train_90.csv) | 43,634 | Rows used for the final fit |
+| [random_m7_test_10.csv](processed/random_m7_test_10.csv) | 4,846 | Main test inside the retained price ranges |
+| [random_m7_outliers.csv](processed/random_m7_outliers.csv) | 2,737 | Separate diagnostic cohort; excluded from model selection and training |
 
-The grouped evaluation in [lab1_models_80_20.ipynb](../notebooks/lab1_models_80_20.ipynb) keeps exact coordinates together and holds out the 490 demo IDs plus 673 other observations at their locations. The split first assigns 40,432 rows to train, then estimates IQR bounds per city and day type from train. The 527 test outliers are **already included** in the complete test CSV. The train outliers were excluded from the fit. The existing `processed80.csv` is the EDA snapshot.
+The [current evaluation](../notebooks/evaluate_random_split.ipynb) calculates IQR bounds on historical prices for each city/day group before splitting. It removes flagged prices, reserves 490 demo observations, and randomly splits the remaining observations within each group. The three CSVs preserve the original schema and are disjoint by ID. The model is evaluated at destinations already represented in training.
 
-The [random-row experiment](../notebooks/evaluate_random_split.ipynb) applies the city/day IQR rule to the historical dataset before splitting and reserves the 490 demo observations. Its train, test, and flagged datasets are disjoint by ID. Its model named M7 is a Huber specification. It differs from the grouped 80/20 model named M7, which uses city-specific linear regressions and spatial terms.
+### Historical coordinate-grouped 80/20 experiment
+
+The `lab1_train_80.csv` (38,228 rows), `lab1_test_20.csv` (10,112), `lab1_test_20_inliers.csv` (9,585), and `lab1_outliers.csv` (2,731) files belong to the [earlier evaluation](../notebooks/lab1_models_80_20.ipynb). In that protocol, the full test contains 527 flagged observations, and `original_split` distinguishes test outliers from the 2,204 excluded training rows. Its model named M7 uses a different specification. The existing `processed80.csv` is the EDA snapshot.

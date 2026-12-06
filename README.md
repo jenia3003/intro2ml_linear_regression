@@ -1,47 +1,41 @@
 # Airbnb Price Prediction
 
-A Linear Regression project using the Airbnb Prices in European Cities dataset. The objective is to predict `realSum`, the advertised total for two people and two nights, for listings in the ten European cities represented in the dataset.
+The project predicts `realSum`, the advertised total in EUR for two guests and two nights, for listings in ten European cities represented in training.
 
-## Project contents
+## Selected model
 
-- `notebooks/analysis.ipynb` collects and combines the source files, validates and processes the dataset, and documents the exploratory data analysis and modeling decisions.
-- `data/raw/` contains the 20 original city and day-type CSV files used by the notebook.
-- `data/processed/airbnb_prices_european_cities_processed.csv` is the exported working dataset after the documented EDA preprocessing decisions.
-- The final 80/20 evaluation is available as a [results table](reports/tables/lab1_models_80_20.csv) and a [figure](reports/figures/lab1_models_80_20.png).
-- `task_assignment.md` records the team's task plan.
+**M7 Huber with the 90/10 random within-group split** is the selected model. M7 has the lowest validation macro MAE on each of the three ratios studied (80/20, 85/15, and 90/10). The 90/10 configuration has the lowest validation result, and the three ratios have practically similar scores on the common test set.
 
-## Environment setup
+On the 4,846-row in-range test set, M7 achieves **EUR 56.23 macro MAE**, **EUR 84.68 pooled RMSE**, and **0.669 pooled R²**. The macro proportions within ±10%, ±25%, ±30%, and ±50% are **29.03%**, **65.54%**, **74.11%**, and **92.94%**. The [evaluation notebook](notebooks/evaluate_random_split.ipynb) covers selection, test metrics, residuals, and the separate outlier diagnostic.
 
-Install [uv](https://docs.astral.sh/uv/) and run:
+## Reproduce the evaluation
+
+1. [Data preparation and EDA](notebooks/analysis.ipynb) documents the 51,707-row processed dataset.
+2. [Baselines](notebooks/baselines_random_split.ipynb) compares M1, M2, and the constant predictors.
+3. [Modeling and selection](notebooks/modeling_random_split.ipynb) evaluates M3 through M7 and M5 variants on shared validation sets.
+4. [Test evaluation](notebooks/evaluate_random_split.ipynb) scores the locked choices, including the selected M7.
+5. [M7 interpretation](notebooks/interpret_m7.ipynb) explains the fitted equation and compares predictions when one input changes.
+
+Use Python 3.13 and the [tested dependency list](requirements-random-split.txt):
 
 ```bash
-uv sync
-uv run python -m ipykernel install --sys-prefix --name intro2ml-linear-regression --display-name "Python (Intro2ML Lab 1)"
-uv run jupyter lab
+uv venv --python 3.13
+uv pip install -r requirements-random-split.txt
+uv run --no-sync jupyter lab
 ```
 
-Open [the 80/20 modeling notebook](notebooks/lab1_models_80_20.ipynb) and select **Run All**. In VS Code, click the current kernel name, choose **Select Another Kernel → Python Environments**, and select the project's `.venv/bin/python`. The first cell displays the Python path. In JupyterLab, select **Python (Intro2ML Lab 1)**.
+Run notebooks from the repository or its `notebooks/` directory.
 
-## Dataset
+## Selected model datasets
 
-The source data comprises 20 CSV files covering 10 European cities and weekday/weekend observations. See [`data/README.md`](data/README.md) for source details and processing notes. Dataset terms are separate from the repository's software license.
+Each of the 20 city/day-type groups has its own price IQR bounds. Apply those bounds before splitting, reserve 490 demo rows from the retained prices, and randomly split the remaining rows within each group. The [dataset notes](data/README.md#reproducible-datasets) document the exact saved data.
 
-## Analysis and modeling
+| File | Rows | Role |
+|---|---:|---|
+| [random_m7_train_90.csv](data/processed/random_m7_train_90.csv) | 43,634 | Final training data |
+| [random_m7_test_10.csv](data/processed/random_m7_test_10.csv) | 4,846 | Main test set within the retained price ranges |
+| [random_m7_outliers.csv](data/processed/random_m7_outliers.csv) | 2,737 | Separate diagnostic on prices outside the retained ranges |
 
-[The EDA notebook](notebooks/analysis.ipynb) documents data collection and preprocessing. The full processed dataset contains 51,707 rows. The grouped associations in sections 2.5.5 and 2.5.6 use the 39,177 rows in the fixed `processed80.csv` EDA snapshot.
+## Historical experiment
 
-[The Lab 1 modeling notebook](notebooks/lab1_models_80_20.ipynb) uses the final 80/20 split. Within each city, rows with the same coordinates stay together, and the split targets 20% test rows for both weekdays and weekends. The 490 demo rows and other observations at their coordinates are reserved separately. The split assigns 40,432 rows to train and 10,112 rows to test.
-
-The notebook runs M1 and M2 as baselines and evaluates M3 through M7. It fits price bounds separately for each city and day type using the 1.5 × IQR rule on the relevant training partition. After validation, the final models learn from 38,228 training rows within those bounds. The test tables report results for all 10,112 test rows and separately for the 9,585 rows within the training IQR bounds. Both tables include counts and macro and pooled percentages for the ±25% and ±30% error thresholds.
-
-### Saved datasets and supplementary experiments
-
-The [dataset notes](data/README.md#reproducible-datasets) list the exact train, test, in-range test, and flagged-price files for the grouped 80/20 evaluation. That is the protocol described above.
-
-The separately checked random-row experiment is documented in [Baselines](notebooks/baselines_random_split.ipynb), [Modeling](notebooks/modeling_random_split.ipynb), [Evaluation](notebooks/evaluate_random_split.ipynb), and [M7 interpretation](notebooks/interpret_m7.ipynb). It includes its own 90/10 data files, a separately scored outlier cohort, and a tested [dependency list](requirements-random-split.txt). The two protocols have different split rules and M7 specifications.
-
-## Branch workflow
-
-- `main` is the reviewed project baseline. Feature work is developed on separate branches and is not added to `main` until reviewed.
-- `feat/airbnb-model-evaluation` is the consolidated modeling and evaluation branch. It includes the 80/20 modeling notebook and recorded results.
-- Create a feature branch for a distinct active task. Once its work is integrated into the consolidated branch, remove the superseded remote branch so the branch list reflects active work.
+The [coordinate-grouped 80/20 notebook](notebooks/lab1_models_80_20.ipynb), its [results table](reports/tables/lab1_models_80_20.csv), and its `lab1_*` datasets document an earlier experiment. The model named M7 in that notebook uses a different specification and split protocol from the selected Huber M7.
