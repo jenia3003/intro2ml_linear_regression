@@ -23,7 +23,7 @@ uv pip install -r requirements-random-split.txt
 uv run --no-sync jupyter lab
 ```
 
-Run notebooks from the repository or its `notebooks/` directory.
+Run notebooks from the repository or its `notebooks/` directory. The shared splitting, fitting, and interpretation code is in [`src/`](src/).
 
 ## Selected model datasets
 
@@ -37,4 +37,4 @@ Each of the 20 city/day-type groups has its own price IQR bounds. Apply those bo
 
 ## Historical experiment
 
-The [coordinate-grouped 80/20 notebook](https://github.com/jenia3003/intro2ml_linear_regression/blob/31f107ffb0cc051443fd5df3ae6796229099bc74/notebooks/lab1_models_80_20.ipynb), its [results table](reports/tables/lab1_models_80_20.csv), and its `lab1_*` datasets document an earlier experiment. The model named M7 in that notebook uses a different specification and split protocol from the selected Huber M7.
+The [coordinate-grouped 80/20 notebook](https://github.com/jenia3003/intro2ml_linear_regression/blob/31f107ffb0cc051443fd5df3ae6796229099bc74/notebooks/lab1_models_80_20.ipynb), its [results table](reports/tables/lab1_models_80_20.csv), and its [archived datasets](https://github.com/jenia3003/intro2ml_linear_regression/tree/31f107ffb0cc051443fd5df3ae6796229099bc74/data/processed) document an earlier experiment. The model named M7 in that notebook uses a different specification and split protocol from the selected Huber M7.

@@ -8,3 +8,4 @@ __pycache__/
 .DS_Store
 Thumbs.db
 /data/processed/train.csv
+/data/processed/airbnb_prices_european_cities.csv
