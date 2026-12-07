@@ -7,7 +7,7 @@ const colors = {
   low: "rgba(61, 104, 186, .55)",
   equal: "rgba(101, 117, 141, .65)",
 };
-const tickFormat = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 });
+const tickFormat = new Intl.NumberFormat("en", { maximumFractionDigits: 2 });
 
 function domain(values, target = 4) {
   const min = Math.min(0, ...values);
@@ -37,7 +37,7 @@ export function makeChart(canvas, kind, onSelect) {
 
     if (!points.length) {
       context.textAlign = "center";
-      context.fillText("Không có mẫu", width / 2, height / 2);
+      context.fillText("No listings", width / 2, height / 2);
       return;
     }
 
@@ -82,11 +82,11 @@ export function makeChart(canvas, kind, onSelect) {
     context.setLineDash([]);
 
     context.textAlign = "center";
-    context.fillText("Giá thực tế (EUR)", left + plotWidth / 2, height - 10);
+    context.fillText("Actual price (EUR)", left + plotWidth / 2, height - 10);
     context.save();
     context.translate(Math.max(9, left - 52), top + plotHeight / 2);
     context.rotate(-Math.PI / 2);
-    context.fillText(compare ? "Giá dự đoán (EUR)" : "Sai số (EUR)", 0, 0);
+    context.fillText(compare ? "Predicted price (EUR)" : "Prediction error (EUR)", 0, 0);
     context.restore();
 
     positions = points.map(point => ({

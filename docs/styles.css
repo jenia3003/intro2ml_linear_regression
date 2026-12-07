@@ -36,7 +36,8 @@ h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 750; line-height: 1.12; let
 .card { background: var(--card); border: 1px solid var(--border); border-radius: .875rem; }
 .controls {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.3fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr) auto;
+  align-items: end;
   min-inline-size: 0;
   gap: .75rem;
   margin: 0;
@@ -54,6 +55,17 @@ h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 750; line-height: 1.12; let
   font-size: .875rem;
   font-weight: 500;
 }
+.apply-filters {
+  min-height: 2.65rem;
+  padding-inline: 1.1rem;
+  border: 1px solid transparent;
+  border-radius: .5rem;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 650;
+  cursor: pointer;
+}
+.controls:disabled .apply-filters { opacity: .55; cursor: default; }
 .status { margin-block: .65rem; }
 .status.is-error { color: #982b24; }
 .comparison { padding: 1rem; margin-top: .75rem; }
@@ -130,7 +142,7 @@ canvas { width: 100%; height: clamp(16rem, 35vw, 22rem); display: block; margin-
 @media (max-width: 31rem) {
   .page { width: calc(100% - 1.25rem); }
   .controls, .comparison { padding: .65rem; }
-  .controls label:last-child { grid-column: 1 / -1; }
+  .controls label:last-of-type, .apply-filters { grid-column: 1 / -1; }
   .metrics { grid-template-columns: 1fr; gap: .5rem; }
   .metrics > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: .5rem; }
   .metrics .muted { grid-column: 1 / -1; }

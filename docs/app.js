@@ -5,31 +5,23 @@ const get = id => document.getElementById(id);
 const model = get("model");
 const city = get("city");
 const day = get("day");
-const listing = get("listing");
+const listingOptions = get("listing-options");
 const status = get("status");
 const dashboard = get("dashboard");
 
-const currency = new Intl.NumberFormat("vi-VN", { style: "currency", currency: "EUR" });
-const decimal = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 3 });
+const currency = new Intl.NumberFormat("en", { style: "currency", currency: "EUR" });
+const decimal = new Intl.NumberFormat("en", { maximumFractionDigits: 3 });
 
 const labels = {
-  M1: "M1 · Hồi quy cơ bản",
-  M2: "M2 · Tiếp cận chuẩn hóa",
-  M3: "M3 · Giá EUR, tiếp cận chuẩn hóa",
-  M4: "M4 · Giá EUR, tiếp cận gốc",
-  M5: "M5 · Giá log",
-  M6: "M6 · Ridge với spline",
+  M1: "M1 · Basic regression",
+  M2: "M2 · Normalized accessibility",
+  M3: "M3 · EUR prices, normalized accessibility",
+  M4: "M4 · EUR prices, raw accessibility",
+  M5: "M5 · Log-transformed prices",
+  M6: "M6 · Ridge with splines",
   M7: "M7 · Huber",
-  "Training mean": "Trung bình tập huấn luyện",
-  "Training median": "Trung vị tập huấn luyện",
-  "City/day median": "Trung vị theo thành phố và loại ngày",
 };
-const roomTypes = {
-  "Entire home/apt": "Toàn bộ căn",
-  "Private room": "Phòng riêng",
-  "Shared room": "Phòng chung",
-};
-const dayTypes = { weekdays: "Ngày thường", weekends: "Cuối tuần" };
+const dayTypes = { weekdays: "Weekdays", weekends: "Weekends" };
 const cityName = name => name[0].toUpperCase() + name.slice(1);
 
 const charts = [
@@ -38,40 +30,50 @@ const charts = [
 ];
 
 let rows = [];
+let pendingRows = [];
 let visibleRows = [];
 let points = [];
+let selectedRow;
 let updateComparison;
 
 function resultItem(key) {
   return {
     key,
-    label: labels[key],
-    shortLabel: key.startsWith("M") ? key : labels[key],
+    label: labels[key] ?? key,
+    shortLabel: key.startsWith("M") ? key : labels[key] ?? key,
   };
 }
 
 function modelGroup(label, names) {
   const group = document.createElement("optgroup");
   group.label = label;
-  group.append(...names.map(name => new Option(labels[name], name)));
+  group.append(...names.map(name => new Option(labels[name] ?? name, name)));
   return group;
 }
 
 function selectSample(id) {
-  listing.value = id;
+  if (pendingRows === visibleRows && listingOptions.value === String(selectedRow?.id)) {
+    listingOptions.value = String(id);
+  }
+  selectedRow = visibleRows.find(row => row.id === id);
   renderSample();
 }
 
-function filterRows() {
-  const previous = listing.value;
-  visibleRows = rows.filter(row => (!city.value || row.city === city.value)
+function updateListingOptions() {
+  const previous = listingOptions.value;
+  pendingRows = rows.filter(row => (!city.value || row.city === city.value)
     && (!day.value || row.day_type === day.value));
-  const options = visibleRows.map(row => new Option(
-    "#" + row.id + " · " + cityName(row.city) + " · " + dayTypes[row.day_type], row.id,
+  const options = pendingRows.map(row => new Option(
+    "#" + row.id + " · " + cityName(row.city) + " · " + dayTypes[row.day_type], String(row.id),
   ));
-  listing.replaceChildren(...(options.length ? options : [new Option("Không có mẫu", "")]));
-  if (visibleRows.some(row => String(row.id) === previous)) listing.value = previous;
-  listing.disabled = !options.length;
+  listingOptions.replaceChildren(...(options.length ? options : [new Option("No listings", "")]));
+  listingOptions.value = options.some(option => option.value === previous) ? previous : (options[0]?.value ?? "");
+  listingOptions.disabled = !options.length;
+}
+
+function applyFilters() {
+  visibleRows = pendingRows;
+  selectedRow = visibleRows.find(row => String(row.id) === listingOptions.value);
   renderModel();
 }
 
@@ -85,16 +87,17 @@ function renderModel() {
 }
 
 function renderSample() {
-  const row = visibleRows.find(entry => String(entry.id) === listing.value);
+  const row = selectedRow;
   if (row) {
     get("sample-id").textContent = "#" + row.id + " · " + cityName(row.city);
     get("sample-details").textContent = [
-      dayTypes[row.day_type], roomTypes[row.room_type] ?? row.room_type,
-      row.person_capacity + " khách", row.bedrooms + " phòng ngủ",
+      dayTypes[row.day_type], row.room_type,
+      `${row.person_capacity} ${row.person_capacity === 1 ? "guest" : "guests"}`,
+      `${row.bedrooms} ${row.bedrooms === 1 ? "bedroom" : "bedrooms"}`,
     ].join(" · ");
   } else {
     get("sample-id").textContent = "—";
-    get("sample-details").textContent = "Không có mẫu phù hợp.";
+    get("sample-details").textContent = "";
   }
   updateComparison(row);
   for (const chart of charts) chart.update(points, row?.id);
@@ -128,17 +131,20 @@ function renderMetrics() {
   get("mae").textContent = points.length ? currency.format(mae) : "—";
   get("correlation").textContent = correlation === null ? "—" : decimal.format(correlation);
   get("correlation-details").textContent = correlation === null
-    ? "Cần ít nhất hai mẫu và cả hai dãy giá phải biến thiên"
-    : "Tương quan tuyến tính";
+    ? "Requires at least two listings and variation in both actual and predicted prices."
+    : "Linear correlation";
 
-  status.textContent = points.length ? "" : "Không có mẫu phù hợp với bộ lọc.";
+  status.textContent = points.length ? "" : "No listings match the current filters.";
   status.hidden = Boolean(points.length);
 }
 
 model.addEventListener("change", renderModel);
-city.addEventListener("change", filterRows);
-day.addEventListener("change", filterRows);
-listing.addEventListener("change", renderSample);
+city.addEventListener("change", updateListingOptions);
+day.addEventListener("change", updateListingOptions);
+get("filters").addEventListener("submit", event => {
+  event.preventDefault();
+  applyFilters();
+});
 
 async function loadDemo() {
   try {
@@ -147,24 +153,25 @@ async function loadDemo() {
     const data = await response.json();
     rows = data.rows;
     updateComparison = makeComparison([
-      { name: "Tham chiếu", items: [{ key: "actual", label: "Giá thực tế", shortLabel: "Giá thực tế" }] },
-      { name: "Mô hình chính", items: data.models.map(resultItem) },
-      { name: "Baseline", items: data.baselines.map(resultItem) },
+      { name: "Reference", items: [{ key: "actual", label: "Actual price", shortLabel: "Actual price" }] },
+      { name: "Primary models", items: data.models.map(resultItem) },
+      { name: "Baselines", items: data.baselines.map(resultItem) },
     ], currency);
-    model.append(modelGroup("Mô hình chính", data.models), modelGroup("Baseline", data.baselines));
+    model.append(modelGroup("Primary models", data.models), modelGroup("Baselines", data.baselines));
     model.value = "M7";
     const cities = [...new Set(rows.map(row => row.city))].sort();
     city.append(...cities.map(name => new Option(cityName(name), name)));
     get("controls").disabled = false;
     dashboard.hidden = false;
-    filterRows();
+    updateListingOptions();
+    applyFilters();
   } catch (error) {
     console.error(error);
     get("controls").disabled = true;
     dashboard.hidden = true;
     status.hidden = false;
     status.classList.add("is-error");
-    status.textContent = "Không tải được dữ liệu demo. Hãy tải lại trang.";
+    status.textContent = "Could not load the demo data. Reload the page to try again.";
   }
 }
 

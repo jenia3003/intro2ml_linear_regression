@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="vi">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="So sánh giá Airbnb dự đoán và thực tế trên tập demo.">
-  <title>Dự đoán giá Airbnb</title>
+  <meta name="description" content="Compare predicted and actual Airbnb prices in the demo dataset.">
+  <title>Airbnb Price Prediction</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
@@ -13,59 +13,62 @@
   <main class="page">
     <header class="intro">
       <div>
-        <h1>Dự đoán giá Airbnb</h1>
-        <p>So sánh giá dự đoán với giá thực tế trên tập dữ liệu demo.</p>
+        <h1>Airbnb Price Prediction</h1>
+        <p>Compare predicted prices with actual prices in the demo dataset.</p>
       </div>
-      <p class="unit">EUR <span>·</span> 2 người <span>·</span> 2 đêm</p>
+      <p class="unit">EUR <span>·</span> 2 guests <span>·</span> 2 nights</p>
     </header>
 
-    <h2 class="sr-only" id="controls-heading">Chọn mẫu</h2>
-    <fieldset class="controls card" id="controls" aria-labelledby="controls-heading" disabled>
-      <label>Thành phố<select id="city"><option value="">Tất cả thành phố</option></select></label>
-      <label>Loại ngày
-        <select id="day">
-          <option value="">Tất cả các ngày</option>
-          <option value="weekdays">Ngày thường</option>
-          <option value="weekends">Cuối tuần</option>
-        </select>
-      </label>
-      <label>Mẫu theo ID<select id="listing"></select></label>
-    </fieldset>
-    <p id="status" class="status" role="status">Đang tải dữ liệu demo…</p>
+    <h2 class="sr-only" id="controls-heading">Select a listing</h2>
+    <form id="filters">
+      <fieldset class="controls card" id="controls" aria-labelledby="controls-heading" disabled>
+        <label>City <select id="city"><option value="">All cities</option></select></label>
+        <label>Day type
+          <select id="day">
+            <option value="">All days</option>
+            <option value="weekdays">Weekdays</option>
+            <option value="weekends">Weekends</option>
+          </select>
+        </label>
+        <label>Listing ID <select id="listing-options"></select></label>
+        <button class="apply-filters" type="submit">Apply</button>
+      </fieldset>
+    </form>
+    <p id="status" class="status" role="status">Loading demo data…</p>
 
     <div id="dashboard" hidden>
       <section class="card comparison" aria-labelledby="sample-heading">
         <div class="sample">
-          <h2 id="sample-heading">Mẫu đang chọn</h2>
+          <h2 id="sample-heading">Selected listing</h2>
           <p id="sample-id">—</p>
           <p id="sample-details" class="muted"></p>
         </div>
         <div id="sample-results" hidden>
           <fieldset class="result-picker">
-            <legend>Kết quả hiển thị</legend>
+            <legend>Results to display</legend>
             <div id="result-choices" class="result-choices"></div>
             <div class="selection-actions">
-              <button id="select-all" type="button">Chọn tất cả</button>
-              <button id="clear-all" type="button">Bỏ chọn tất cả</button>
+              <button id="select-all" type="button">Select all</button>
+              <button id="clear-all" type="button">Clear selection</button>
               <span id="selection-count" class="muted" role="status"></span>
             </div>
           </fieldset>
 
-          <p id="results-empty" class="status" hidden>Chọn ít nhất một kết quả để xem giá.</p>
+          <p id="results-empty" class="status" hidden>Select at least one result to see prices.</p>
           <div id="comparison-results" class="comparison-results">
             <figure class="card price-comparison">
               <figcaption>
-                <h3>So sánh giá theo mẫu</h3>
-                <p id="reference-description">Đường dọc đánh dấu giá thực tế.</p>
+                <h3>Price comparison for this listing</h3>
+                <p id="reference-description">The vertical line marks the actual price.</p>
               </figcaption>
               <div id="comparison-chart" aria-hidden="true"></div>
-              <div class="legend" aria-hidden="true"><span id="actual-legend"><i class="dot selected"></i> Giá thực tế</span><span><i class="dot low"></i> Dự đoán thấp</span><span><i class="dot high"></i> Dự đoán cao</span></div>
+              <div class="legend" aria-hidden="true"><span id="actual-legend"><i class="dot selected"></i> Actual price</span><span><i class="dot low"></i> Underprediction</span><span><i class="dot high"></i> Overprediction</span></div>
             </figure>
             <div class="card result-table">
               <table>
-                <caption>Chi tiết kết quả</caption>
+                <caption>Detailed results</caption>
                 <thead>
-                  <tr><th scope="col">Kết quả</th><th scope="col">Giá</th><th scope="col">Chênh lệch</th><th scope="col">Sai số %</th></tr>
+                  <tr><th scope="col">Result</th><th scope="col">Price</th><th scope="col">Difference</th><th scope="col">Error (%)</th></tr>
                 </thead>
                 <tbody id="comparison-table"></tbody>
               </table>
@@ -75,35 +78,35 @@
       </section>
 
       <details class="analysis">
-        <summary>Kết quả trên tập demo</summary>
-        <label class="analysis-model">Mô hình đánh giá<select id="model"></select></label>
+        <summary>Demo dataset results</summary>
+        <label class="analysis-model">Model to evaluate<select id="model"></select></label>
         <dl class="metrics">
-          <div class="card"><dt>Số mẫu</dt><dd id="count">—</dd><dd class="muted">Trong bộ lọc hiện tại</dd></div>
-          <div class="card"><dt>MAE</dt><dd id="mae">—</dd><dd class="muted">Sai số tuyệt đối trung bình</dd></div>
-          <div class="card"><dt>Pearson <i>r</i></dt><dd id="correlation">—</dd><dd class="muted" id="correlation-details">Tương quan tuyến tính</dd></div>
+          <div class="card"><dt>Listings</dt><dd id="count">—</dd><dd class="muted">Matching the current filters</dd></div>
+          <div class="card"><dt>MAE</dt><dd id="mae">—</dd><dd class="muted">Mean absolute error</dd></div>
+          <div class="card"><dt>Pearson <i>r</i></dt><dd id="correlation">—</dd><dd class="muted" id="correlation-details">Linear correlation</dd></div>
         </dl>
 
         <div class="charts">
           <figure class="card">
             <figcaption>
-              <h3>Giá thực tế và giá dự đoán</h3>
-              <p>Điểm nằm trên đường tham chiếu là dự đoán cao hơn giá thực tế.</p>
+              <h3>Actual vs. predicted prices</h3>
+              <p>Points above the reference line show overpredictions.</p>
             </figcaption>
-            <canvas id="price-chart" role="img" aria-label="Biểu đồ phân tán giá thực tế và giá dự đoán. Chọn mẫu bằng danh sách ID hoặc bấm vào điểm trên biểu đồ."></canvas>
-            <div class="legend"><span><i class="line"></i> Giá dự đoán bằng giá thực tế</span><span><i class="dot selected"></i> Mẫu đang chọn</span></div>
+            <canvas id="price-chart" role="img" aria-label="Scatter plot of actual and predicted prices. Apply a listing ID or click a point on the chart."></canvas>
+            <div class="legend"><span><i class="line"></i> Predicted price equals actual price</span><span><i class="dot selected"></i> Selected listing</span></div>
           </figure>
           <figure class="card">
             <figcaption>
-              <h3>Sai số theo giá thực tế</h3>
-              <p>Sai số bằng giá dự đoán trừ giá thực tế. Đường tham chiếu ở mức 0 EUR.</p>
+              <h3>Prediction error vs. actual price</h3>
+              <p>Prediction error is the predicted price minus the actual price. The reference line is at €0.</p>
             </figcaption>
-            <canvas id="error-chart" role="img" aria-label="Biểu đồ phân tán sai số theo giá thực tế. Chọn mẫu bằng danh sách ID hoặc bấm vào điểm trên biểu đồ."></canvas>
-            <div class="legend"><span><i class="dot high"></i> Dự đoán cao</span><span><i class="dot low"></i> Dự đoán thấp</span><span><i class="dot selected"></i> Mẫu đang chọn</span></div>
+            <canvas id="error-chart" role="img" aria-label="Scatter plot of prediction error against actual price. Apply a listing ID or click a point on the chart."></canvas>
+            <div class="legend"><span><i class="dot high"></i> Overprediction</span><span><i class="dot low"></i> Underprediction</span><span><i class="dot selected"></i> Selected listing</span></div>
           </figure>
         </div>
       </details>
     </div>
-    <noscript><p>Cần bật JavaScript để xem dữ liệu và biểu đồ.</p></noscript>
+    <noscript><p>Enable JavaScript to view the data and charts.</p></noscript>
   </main>
 </body>
 </html>

@@ -1,11 +1,11 @@
 const actualKey = "actual";
-const signedCurrency = new Intl.NumberFormat("vi-VN", {
+const signedCurrency = new Intl.NumberFormat("en", {
   style: "currency", currency: "EUR", signDisplay: "exceptZero",
 });
-const percent = new Intl.NumberFormat("vi-VN", {
+const percent = new Intl.NumberFormat("en", {
   style: "percent", maximumFractionDigits: 1, signDisplay: "exceptZero",
 });
-const decimal = new Intl.NumberFormat("vi-VN");
+const decimal = new Intl.NumberFormat("en");
 
 function element(tag, className, content) {
   const node = document.createElement(tag);
@@ -94,12 +94,12 @@ export function makeComparison(groups, currency) {
     });
     const visible = results.filter(result => result.input.checked);
     const showActual = results.find(result => result.key === actualKey).input.checked;
-    get("selection-count").textContent = visible.length + "/" + results.length + " kết quả";
+    get("selection-count").textContent = visible.length + "/" + results.length + " results";
     get("comparison-results").hidden = !visible.length;
     get("results-empty").hidden = Boolean(visible.length);
     get("reference-description").textContent = showActual
-      ? "Đường dọc đánh dấu giá thực tế."
-      : "Màu thanh thể hiện dự đoán cao hoặc thấp hơn giá thực tế.";
+      ? "The vertical line marks the actual price."
+      : "Bar colors show whether predictions are above or below the actual price.";
     get("actual-legend").hidden = !showActual;
 
     const rows = visible.map(({ label, price, error, direction }) => {
