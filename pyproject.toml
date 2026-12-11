@@ -3,17 +3,18 @@ name = "airbnb-price-prediction"
 version = "0.1.0"
 description = "Linear Regression project for predicting Airbnb prices in ten European cities"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.13,<3.14"
 dependencies = [
-    "ipykernel>=6.29",
-    "ipython",
-    "jupyterlab>=4.2",
-    "matplotlib>=3.8",
-    "numpy>=1.26",
-    "pandas>=2.2",
-    "scikit-learn>=1.4",
-    "scipy",
-    "threadpoolctl",
+    "ipykernel==6.31.0",
+    "ipython==9.7.0",
+    "jupyterlab==4.4.7",
+    "matplotlib==3.10.6",
+    "nbformat==5.10.4",
+    "numpy==2.3.5",
+    "pandas==2.3.3",
+    "scikit-learn==1.7.2",
+    "scipy==1.16.3",
+    "threadpoolctl==3.5.0",
 ]
 
 [tool.uv]
