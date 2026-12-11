@@ -1,0 +1,7 @@
+feature_block,columns,log_r2_drop,macro_mae_increase_eur,min_mae_increase_eur,max_mae_increase_eur,rounds_full_better
+Market,10,0.289200,34.534700,34.347500,34.778300,3
+Accommodation,4,0.240400,21.353800,19.930700,23.213300,3
+Normalized accessibility,2,0.020700,1.560300,1.143800,1.938400,3
+Host,3,0.004300,0.468000,0.366700,0.660100,3
+Ratings,2,0.004200,0.278300,0.224200,0.367700,3
+Distance,2,0.001900,0.268500,0.196400,0.406100,3
