@@ -6,7 +6,7 @@ import sys, json
 from pathlib import Path
 __file__ = str(Path(__file__).with_name("location_split_protocol.py"))
 sys.argv = ["location_split_protocol.py", sys.argv[1], sys.argv[2], sys.argv[3]]
-exec(open(__file__).read())
+exec(Path(__file__).read_text(encoding="utf-8"))
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 FIG = OUT / "figures"; FIG.mkdir(exist_ok=True)
 TEAL, GREY, NAVY = "#0f7c7c", "#7a8792", "#1d3b4f"

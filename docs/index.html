@@ -77,6 +77,28 @@
         </div>
       </section>
 
+      <section id="scenario" class="card scenario" aria-labelledby="scenario-heading" hidden>
+        <h2 id="scenario-heading">What-if prediction</h2>
+        <p id="scenario-status" class="status" role="status">Loading models…</p>
+        <form id="scenario-form" hidden>
+          <div id="scenario-inputs" class="scenario-inputs"></div>
+          <p class="muted">Changing the city resets longitude and latitude to that city's median coordinates. Raw and 0–100 accessibility scores update together.</p>
+          <div class="scenario-actions">
+            <button class="apply-filters" type="submit">Predict</button>
+            <button id="scenario-reset" class="scenario-reset" type="button">Reset</button>
+          </div>
+        </form>
+        <div id="scenario-results" class="card result-table scenario-results" hidden>
+          <table>
+            <caption>Original and edited predictions</caption>
+            <thead>
+              <tr><th scope="col">Model</th><th scope="col">Original</th><th scope="col">Edited</th><th scope="col">Change</th></tr>
+            </thead>
+            <tbody id="scenario-table"></tbody>
+          </table>
+        </div>
+      </section>
+
       <details class="analysis">
         <summary>Demo dataset results</summary>
         <label class="analysis-model">Model to evaluate<select id="model"></select></label>

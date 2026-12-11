@@ -43,8 +43,8 @@ h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 750; line-height: 1.12; let
   margin: 0;
   padding: 1rem;
 }
-.controls label, .analysis-model { display: grid; gap: .35rem; min-width: 0; font-size: .875rem; font-weight: 650; }
-.controls select, .analysis-model select {
+.controls label, .analysis-model, .scenario-inputs label { display: grid; gap: .35rem; min-width: 0; font-size: .875rem; font-weight: 650; }
+.controls select, .analysis-model select, .scenario-inputs select, .scenario-inputs input[type="number"] {
   width: 100%;
   min-height: 2.65rem;
   border: 1px solid #b9c8dc;
@@ -107,6 +107,35 @@ h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 750; line-height: 1.12; let
 .result-table tr:last-child td, .result-table tbody tr:last-child th { border-bottom: 0; }
 .result-table td.high { color: var(--orange); }
 .result-table td.low { color: var(--blue); }
+.scenario { margin-top: .75rem; padding: 1rem; }
+.scenario h2 { font-size: 1.1rem; }
+.scenario-inputs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+  gap: .75rem;
+  margin-block: .75rem;
+}
+.scenario-inputs .scenario-flag {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 2.65rem;
+}
+.scenario-flag input { margin: 0; accent-color: var(--blue); }
+.scenario-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.scenario-reset {
+  min-height: 2.65rem;
+  padding-inline: 1.1rem;
+  border: 1px solid #b9c8dc;
+  border-radius: .5rem;
+  background: #fff;
+  color: var(--blue);
+  font-weight: 650;
+  cursor: pointer;
+}
+.scenario-results { margin-top: .75rem; overflow-x: auto; }
+#scenario-status:empty { margin: 0; }
 .metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
 .metrics dd:first-of-type {
   font-size: clamp(1.15rem, 2.6vw, 1.8rem);
@@ -136,12 +165,13 @@ canvas { width: 100%; height: clamp(16rem, 35vw, 22rem); display: block; margin-
 
 @media (max-width: 55rem) {
   .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scenario-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .comparison-results { grid-template-columns: minmax(0, 1fr); }
   .charts { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 31rem) {
   .page { width: calc(100% - 1.25rem); }
-  .controls, .comparison { padding: .65rem; }
+  .controls, .comparison, .scenario { padding: .65rem; }
   .controls label:last-of-type, .apply-filters { grid-column: 1 / -1; }
   .metrics { grid-template-columns: 1fr; gap: .5rem; }
   .metrics > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: .5rem; }
@@ -149,4 +179,7 @@ canvas { width: 100%; height: clamp(16rem, 35vw, 22rem); display: block; margin-
   .result-table { padding: .55rem; }
   .result-table th, .result-table td { padding-inline: .2rem; }
   figure { padding: .65rem; }
+}
+@media (max-width: 23rem) {
+  .scenario-inputs { grid-template-columns: minmax(0, 1fr); }
 }

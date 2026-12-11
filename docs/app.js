@@ -1,5 +1,6 @@
 import { makeChart } from "./charts.js";
 import { makeComparison } from "./comparison.js";
+import { makeWhatIf } from "./what-if.js";
 
 const get = id => document.getElementById(id);
 const model = get("model");
@@ -20,6 +21,8 @@ const labels = {
   M5: "M5 · Log-transformed prices",
   M6: "M6 · Ridge with splines",
   M7: "M7 · Huber",
+  M8: "M8 · Regression with coordinates",
+  M9: "M9 · City-specific location model",
 };
 const dayTypes = { weekdays: "Weekdays", weekends: "Weekends" };
 const cityName = name => name[0].toUpperCase() + name.slice(1);
@@ -35,6 +38,7 @@ let visibleRows = [];
 let points = [];
 let selectedRow;
 let updateComparison;
+let updateWhatIf;
 
 function resultItem(key) {
   return {
@@ -100,6 +104,7 @@ function renderSample() {
     get("sample-details").textContent = "";
   }
   updateComparison(row);
+  updateWhatIf(row);
   for (const chart of charts) chart.update(points, row?.id);
 }
 
@@ -152,13 +157,18 @@ async function loadDemo() {
     if (!response.ok) throw new Error("HTTP " + response.status);
     const data = await response.json();
     rows = data.rows;
+    const groups = [
+      ["Primary models", data.models],
+      ["M5 variants", data.variants],
+      ["Baselines", data.baselines],
+    ];
     updateComparison = makeComparison([
       { name: "Reference", items: [{ key: "actual", label: "Actual price", shortLabel: "Actual price" }] },
-      { name: "Primary models", items: data.models.map(resultItem) },
-      { name: "Baselines", items: data.baselines.map(resultItem) },
+      ...groups.map(([name, keys]) => ({ name, items: keys.map(resultItem) })),
     ], currency);
-    model.append(modelGroup("Primary models", data.models), modelGroup("Baselines", data.baselines));
-    model.value = "M7";
+    updateWhatIf = makeWhatIf(groups.flatMap(([, keys]) => keys.map(resultItem)), currency);
+    model.append(...groups.map(([name, keys]) => modelGroup(name, keys)));
+    model.value = data.default_model;
     const cities = [...new Set(rows.map(row => row.city))].sort();
     city.append(...cities.map(name => new Option(cityName(name), name)));
     get("controls").disabled = false;

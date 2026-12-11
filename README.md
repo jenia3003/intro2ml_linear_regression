@@ -75,7 +75,23 @@ See the [report asset index](reports/README.md) for the exported figures and tab
 
 ## Application demo
 
-The [Application branch](https://github.com/jenia3003/intro2ml_linear_regression/tree/Application) contains the browser demo in [`docs/`](https://github.com/jenia3003/intro2ml_linear_regression/tree/Application/docs). See the [local run instructions](https://github.com/jenia3003/intro2ml_linear_regression/blob/Application/application_plan.md#ch%E1%BA%A1y-demo-tr%C3%AAn-m%C3%A1y).
+From the repository root, start the static server:
+
+```powershell
+python -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Choose a listing by ID or filter by city and day type. The chart and table show the actual price and 16 predictions from seven primary models (M3–M9), four M5 variants, and five baselines. **Demo dataset results** defaults to M9 and measures MAE across the selected demo listings.
+
+Use **What-if prediction** to edit a listing and compare revised predictions with the original ones. The browser calculates all 16 predictions locally. Longitude and latitude are inputs to M8 and M9. Changing the city sets the coordinates to that city's median location.
+
+The demo uses the [490 reserved listing IDs](data/processed/lab1_demo_ids.csv). Its models are fitted on the in-range training offers from the location-grouped 80/20 split. To regenerate the two JSON assets, set up the Python environment described above and run:
+
+```powershell
+python -m src.export_demo
+```
+
+See the [demo plan](application_plan.md) for the dataset checks and walkthrough.
 
 ## Earlier experiments
 

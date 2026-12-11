@@ -27,7 +27,7 @@ def run_protocol(data_csv, demo_ids_csv, out_dir):
     old = sys.argv
     sys.argv = [str(src), str(data_csv), str(demo_ids_csv), str(out_dir)]
     try:
-        return runpy.run_path(str(src), run_name="location_split_protocol")
+        return runpy.run_path(str(src), run_name="__main__")
     finally:
         sys.argv = old
 

@@ -111,21 +111,29 @@ class PriceModel:
         self.expanded = name in {"M7", "M5 expanded", "M5 Huber"}
         self.city_slopes = name == "M7"
 
+    @property
+    def log_features(self):
+        return ("dist", "metro_dist") if self.expanded else ()
+
+    def interactions(self):
+        if not self.expanded:
+            return
+        for room in ("Entire home/apt", "Shared room"):
+            for field in ("person_capacity", "bedrooms"):
+                yield f"{room} x {field}", {"room_type": room}, field
+        for city in self.cities[1:]:
+            yield f"{city} x weekend", {"city": city, "day_type": "weekends"}, None
+            if self.city_slopes:
+                for field in ("dist", "attr_index_norm", "person_capacity"):
+                    yield f"{city} x {field}", {"city": city}, field
+
     def design(self, rows):
         design = rows[self.numeric + CATEGORICAL].copy()
-        if self.expanded:
-            for c in ("dist", "metro_dist"):
-                design[c] = np.log1p(design[c])
-            for room in ("Entire home/apt", "Shared room"):
-                flag = design.room_type.eq(room)
-                for c in ("person_capacity", "bedrooms"):
-                    design[f"{room} x {c}"] = flag * design[c]
-            for city in self.cities[1:]:
-                flag = design.city.eq(city)
-                design[f"{city} x weekend"] = flag & design.day_type.eq("weekends")
-                if self.city_slopes:
-                    for c in ("dist", "attr_index_norm", "person_capacity"):
-                        design[f"{city} x {c}"] = flag * design[c]
+        for field in self.log_features:
+            design[field] = np.log1p(design[field])
+        for name, conditions, field in self.interactions():
+            match = np.logical_and.reduce([design[key].eq(value) for key, value in conditions.items()])
+            design[name] = match if field is None else match * design[field]
         return design
 
     def fit(self, rows):
