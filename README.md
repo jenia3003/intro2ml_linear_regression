@@ -45,7 +45,7 @@ Open the notebooks in the cloned repository and use its Python 3 kernel.
 3. [Modeling and interpretation](notebooks/modeling.ipynb) compares the five candidates and M5 variants and includes ablation by feature group.
 4. [Test evaluation](notebooks/evaluate.ipynb) reproduces model selection and evaluates the selected configuration, including the separate outlier and coordinate-group diagnostics.
 
-Run the last three notebooks against the [committed processed CSV](data/processed/airbnb_prices_european_cities_processed.csv) to reproduce the published results. To rebuild data from the raw inputs, run the EDA notebook in a separate checkout so the published snapshot remains available. Shared modeling code lives in [`src/`](src/).
+Run the last three notebooks against the [committed processed CSV](data/processed/airbnb_prices_european_cities_processed.csv) to reproduce the reported evaluation. Small numerical differences between BLAS backends can slightly change optimizer results and tolerance counts close to a cutoff. To rebuild data from the raw inputs, run the EDA notebook in a separate checkout so the published snapshot remains available. Shared modeling code lives in [`src/`](src/).
 
 ## Selected model datasets
 
