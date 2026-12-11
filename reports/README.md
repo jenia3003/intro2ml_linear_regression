@@ -1,8 +1,12 @@
 # Report figures and tables
 
-The main evaluation uses the fixed M7 Huber configuration and the official 90/10 random within-group split. The in-range test contains 4,846 observations. Macro metrics weight the ten cities equally. Amounts and errors are reported in EUR for two guests and two nights.
+The submitted reports ([English](report_eng_lab1.pdf), [Vietnamese](report_vi_lab1.pdf)) select **M9** on the location-grouped 80/20 protocol. Their model figures (`m9_tolerance_80_20.png`, `m9_residual_diagnostics_80_20.png`, `m5_block_ablation_80_20.png`), `summary.json` and the demo predictions are regenerated in `reports/location_split/` by [`src/location_split_analysis.py`](../src/location_split_analysis.py) or the [evaluation notebook](../notebooks/evaluate.ipynb). The EDA figures below are shared by both versions.
 
-## Figures
+## Earlier random-split assets
+
+The assets below belong to the earlier version, which used the fixed M7 Huber configuration and the 90/10 random within-group split ([notebooks](../notebooks/random_split/)). The in-range test contains 4,846 observations. Macro metrics weight the ten cities equally. Amounts and errors are reported in EUR for two guests and two nights.
+
+### Figures
 
 | Figure | Source and scope |
 |---|---|
@@ -14,7 +18,7 @@ The main evaluation uses the fixed M7 Huber configuration and the official 90/10
 | [M7 tolerance curve](figures/m7_tolerance_90_10.png) | Macro coverage at 14 absolute relative error thresholds on the official test. |
 | [M7 residual diagnostics](figures/m7_residual_diagnostics_90_10.png) | Actual and predicted prices, plus mean and standard deviation of residuals by predicted-price quartile on the official test. |
 
-## Tables
+### Tables
 
 | Table | Source and scope |
 |---|---|
@@ -29,6 +33,6 @@ The main evaluation uses the fixed M7 Huber configuration and the official 90/10
 | [Coordinate-group sensitivity](tables/m7_coordinate_sensitivity.csv) | Comparison of M2 and M7 on the same additional coordinate-grouped split, with 43,593 train and 4,887 test observations. |
 | [Supplementary outlier audit](tables/m3_m7_outlier_audit_90_10.csv) | Post-selection comparison of M3–M7 on the separate 2,737-row cohort. All models use the official 43,634-row training set. |
 
-The association and ablation outputs come from the [EDA](../notebooks/analysis.ipynb) and [modeling](../notebooks/modeling.ipynb) notebooks. Test tables were regenerated with the [shared protocol](../src/random_split_protocol.py) and checked against [evaluation](../notebooks/evaluate.ipynb). The coordinate sensitivity and outlier results are supplementary. Use the frozen [90/10 datasets](../data/README.md#reproducible-datasets) for comparisons with the main result.
+The association outputs come from the [EDA](../notebooks/analysis.ipynb) notebook and the 90/10 ablation from the [random-split modeling](../notebooks/random_split/modeling.ipynb) notebook. Test tables were regenerated with the [shared protocol](../src/random_split_protocol.py) and checked against the [random-split evaluation](../notebooks/random_split/evaluate.ipynb). The coordinate sensitivity and outlier results are supplementary. Use the frozen [90/10 datasets](../data/README.md#reproducible-datasets) for comparisons with the main result.
 
 The `lab1_models_80_20` figure and table retain the earlier coordinate-grouped experiment with a different M7 specification. The [archived notebook](https://github.com/jenia3003/intro2ml_linear_regression/blob/31f107f/notebooks/lab1_models_80_20.ipynb) documents that protocol.
